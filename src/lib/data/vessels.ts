@@ -30,8 +30,8 @@ export const vessels: Vessel[] = [
     format: '25 sachets · refined paper tube',
     description:
       'Twenty-five single servings held in a seamless paper tube. The travelling form: a month of ceremony, carried without ceremony.',
-    image: '/images/packaging/matchatonoki-tube-25.webp',
-    alt: 'An open Matcha Tonoki paper tube, its lid set beside it and four 2 gram sachets laid in front',
+    image: '/images/packaging/matchatonoki-tube-25-green.webp',
+    alt: 'An open, illustrated green Matcha Tonoki tube with its lid beside it and four sachets in front',
     marks: [
       { label: 'Contents', value: '25 × 2 g sachets — 50 g' },
       { label: 'Material', value: 'Seamless uncoated paper, foil-lined' },

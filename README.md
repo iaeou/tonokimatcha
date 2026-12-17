@@ -38,6 +38,12 @@ The previous homepage is preserved on the Git branch `backup/portada-2026-11-27`
 
 Both alternate homepages are prerendered and carry a `noindex` directive.
 
+## Tube packaging
+
+[The Vessel](https://matchatonoki.com/vessels/tube) uses the green illustrated tube in the original still-life composition, with the tube open, the lid beside it and four sachets in front. The WebP is `static/images/packaging/matchatonoki-tube-25-green.webp`. Its URL and alt text are shared by the homepage card and the detail view through `src/lib/data/vessels.ts`.
+
+The still life is a digital mockup based on the original tube photograph (`static/images/packaging/matchatonoki-tube-25.webp`) and the print artwork (`tonoki-packagings/matcha 排版.pdf` beside the repository). Use the PDF for the exact label lettering.
+
 ## Project Notes
 
 Project context, implementation status, and agent handoff notes live in:
