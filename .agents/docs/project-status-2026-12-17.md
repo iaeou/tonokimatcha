@@ -19,16 +19,17 @@ Reviewing Gmail messages from `ant.wilson@supabase.com` for project **Matcha Ton
 
 ### Why the 2026-10-07 Setup Still Triggered Warning Alerts
 
-1. **Zero-tuple empty-table reads (`tup_returned = 0`, `0` WAL writes)**:
-   `public.requests` currently holds `0` customer rows. Running `SELECT id FROM requests LIMIT 1`
-   on an empty table returns `[]`, reading `0` heap/index tuples and generating `0` Postgres
-   WAL writes. Supabase explicitly documents that *"typically a few user requests to the
-   database each day over the previous week is enough... low query volumes might still fall
-   below the threshold required to exclude it from automatic pausing."*
-2. **Single-scheduler, once-daily Hobby cron fragility**:
+1. **Insufficient query volume & read-only workload (`1` minimal `SELECT` per 24h, `0` writes)**:
+   Direct inspection of Supabase's unified `edge_logs` confirmed the old `0 5 * * *` Vercel Cron
+   **was** firing once daily (e.g. `2026-12-17T05:37:25 UTC` → `GET /rest/v1/requests?select=id&limit=1`),
+   producing only 7 single-row `SELECT`s per week and `0` Postgres WAL/tuple mutations. Supabase
+   explicitly documents that *"typically a few user requests to the database each day over the
+   previous week is enough... low query volumes might still fall below the threshold required to
+   exclude it from automatic pausing."*
+2. **Single-scheduler, once-daily Hobby cron margin**:
    Relying on a single `0 5 * * *` Vercel Hobby cron gave only 1 best-effort invocation per
-   24 hours (7 empty-table reads per week) with no retries and no secondary scheduler if
-   Vercel Hobby skipped an invocation.
+   24 hours (subject to Vercel Hobby's 1-hour cron jitter window) with zero margin if an
+   invocation missed.
 
 ## Definitive Multi-Layer Solution
 
@@ -81,7 +82,26 @@ Every `pingSupabase()` call now executes **4 real operations**:
 
 ## Verification
 
-- `NODE_ENV=development npm test`: 20/20 test files passed (164 passed, 1 skipped).
-- `NODE_ENV=development npm run check`: 0 errors.
-- `VERCEL=1 NODE_ENV=development npm run build`: clean `@sveltejs/adapter-vercel` output with
-  zero cron route warnings.
+- **Build & Test Suite**:
+  - `NODE_ENV=development npm test`: 20/20 test files passed (164 passed, 1 skipped).
+  - `NODE_ENV=development npm run check`: 0 errors.
+  - `VERCEL=1 NODE_ENV=development npm run build`: clean `@sveltejs/adapter-vercel` output with
+    zero cron route warnings.
+- **Live Supabase Telemetry (`supabase_mcp` on org `The Most Important` / `yvmzrafvooixbjqiiylf`)**:
+  - Project `yytzsqvphsdjlwlgkapl` (`Matcha Tonoki`, `eu-west-1`, Postgres `17.11.0.018`)
+    confirmed `ACTIVE_HEALTHY`.
+  - `public.requests` table & `pg_stat_user_tables` verified: `leftover_probes = 0`,
+    `total_rows = 3` (all real rows untouched), `n_tup_ins = 6`, `n_tup_del = 5`,
+    `seq_tup_read = 99`.
+  - Supabase `edge_logs` confirmed automatic production execution of the new staggered Vercel
+    Crons on the day of deployment (within Vercel Hobby's standard 1-hour jitter window):
+    - `05:37:25 UTC` (old `0 5 * * *` cron before deploy): single `GET ?select=id&limit=1` (`200`).
+    - `14:47:42 UTC` (**new `afternoon` `0 14 * * *` Vercel Cron**): `POST ?on_conflict=id` (`201`) →
+      `GET ?select=id,source,created_at&limit=5` (`200`) → `DELETE` transient probe (`204`) →
+      `GET /auth/v1/settings` (`200`).
+    - `20:52:09 UTC` (**new `night` `0 20 * * *` Vercel Cron**): `POST ?on_conflict=id` (`201`) →
+      `GET ?select=id,source,created_at&limit=5` (`200`) → `DELETE` transient probe (`204`) →
+      `GET /auth/v1/settings` (`200`).
+  - Note for future agent sessions: Supabase MCP OAuth binds to one organization at login; make
+    sure **`The Most Important`** (`yvmzrafvooixbjqiiylf`)—not the empty `jasubal's projects`
+    org—is selected on Supabase's OAuth consent screen.

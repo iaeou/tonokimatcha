@@ -132,10 +132,12 @@ email never does. Required: name, email, request. Optional: phone, business.
 Supabase Free Tier flags projects with low user database activity over 7 days and
 pauses them. Because Supabase is only written to when someone submits `/request`,
 quiet periods triggered Supabase's weekly warning email ("scheduled to be paused").
-An audit on 2026-12-17 showed that the initial once-daily `SELECT id LIMIT 1` kept
-the project from hard-pausing across 10+ weeks, yet still tripped weekly low-activity
-warning emails because an empty `public.requests` table (`0 rows`) touches `0`
-Postgres tuples (`tup_returned = 0`, `0` WAL writes) at only 1 call/day.
+An audit on 2026-12-17 (verified directly in Supabase `edge_logs` via the Supabase
+MCP plugin on org `The Most Important` / `yvmzrafvooixbjqiiylf`) proved that the
+initial `0 5 * * *` cron was firing once daily (`05:37 UTC`), keeping the project
+from hard-pausing across 10+ weeks, yet still tripped weekly low-activity warning
+emails because 1 `SELECT id LIMIT 1` per 24 hours (7 minimal reads/week, `0` writes)
+fell below Supabase's weekly *"sufficient user database activity"* threshold.
 
 - **Self-cleaning Read/Write Transaction Cycle** (`src/lib/server/supabase-keepalive.ts`):
   Each heartbeat executes 4 operations against Supabase:
@@ -161,6 +163,11 @@ Postgres tuples (`tup_returned = 0`, `0` WAL writes) at only 1 call/day.
     any external ping monitor can poll `https://matchatonoki.com/api/cron/keepalive/external`).
 - **Security**: If `CRON_SECRET` is set in Vercel (and optionally GitHub Actions
   secrets), the route verifies `Authorization: Bearer ${CRON_SECRET}`.
+- **Live Production Verification**: Confirmed in Supabase `edge_logs` and
+  `pg_stat_user_tables` on 2026-12-17 that Vercel automatically executed the scheduled
+  `afternoon` (`14:47 UTC`) and `night` (`20:52 UTC`) crons (`POST 201` → `GET 200` →
+  `DELETE 204` → `GET /auth/v1/settings 200`), leaving `leftover_probes = 0` and all
+  real `public.requests` rows intact.
 - Detail and implementation logs: `project-status-2026-10-07.md`, `project-status-2026-12-17.md`.
 
 ## Known Local Development Note
