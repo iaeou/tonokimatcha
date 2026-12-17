@@ -2,8 +2,20 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "crons": [
     {
-      "path": "/api/cron/keepalive",
-      "schedule": "0 5 * * *"
+      "path": "/api/cron/keepalive/dawn",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/keepalive/morning",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/keepalive/afternoon",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/cron/keepalive/night",
+      "schedule": "0 20 * * *"
     }
   ]
 }

@@ -127,26 +127,41 @@ email never does. Required: name, email, request. Optional: phone, business.
 - Table DDL: `.agents/docs/request-form-supabase-2026-09-15.sql`. Detail and
   the verification log: `project-status-2026-09-15b.md`.
 
-## Supabase Inactivity Keepalive (2026-10-07)
+## Supabase Inactivity Keepalive (2026-10-07, upgraded 2026-12-17)
 
-Supabase Free Tier flags projects with no database queries for 7 days and pauses
-them. Because Supabase is only written to when someone submits `/request`, quiet
-periods triggered Supabase's weekly warning email ("scheduled to be paused"). If
-paused, visitor submissions fail until manually unpaused in the Supabase dashboard.
+Supabase Free Tier flags projects with low user database activity over 7 days and
+pauses them. Because Supabase is only written to when someone submits `/request`,
+quiet periods triggered Supabase's weekly warning email ("scheduled to be paused").
+An audit on 2026-12-17 showed that the initial once-daily `SELECT id LIMIT 1` kept
+the project from hard-pausing across 10+ weeks, yet still tripped weekly low-activity
+warning emails because an empty `public.requests` table (`0 rows`) touches `0`
+Postgres tuples (`tup_returned = 0`, `0` WAL writes) at only 1 call/day.
 
-- **Vercel Cron**: Scheduled in `vercel.json` (`0 5 * * *`, daily at 05:00 UTC).
-  Daily frequency fits within Vercel's free Hobby plan limits and guarantees the
-  database never approaches the 7-day idle threshold.
-- **Endpoint**: `src/routes/api/cron/keepalive/+server.ts` calls `pingSupabase()`
-  in `src/lib/server/supabase-keepalive.ts`.
-- **Query**: Executes `GET /rest/v1/${TABLE}?select=id&limit=1` via PostgREST with
-  the `SUPABASE_SERVICE_ROLE_KEY`. It executes a real `SELECT id LIMIT 1` on the
-  Postgres instance, registering external database activity.
-- **Security**: If `CRON_SECRET` is set in Vercel environment variables, the route
-  verifies `Authorization: Bearer ${CRON_SECRET}` (which Vercel automatically passes
-  on cron invocation). Without `CRON_SECRET` set, the endpoint still runs so it
-  works immediately without extra setup.
-- Detail and implementation log: `project-status-2026-10-07.md`.
+- **Self-cleaning Read/Write Transaction Cycle** (`src/lib/server/supabase-keepalive.ts`):
+  Each heartbeat executes 4 operations against Supabase:
+  1. `POST /rest/v1/${TABLE}?on_conflict=id` (`UPSERT` of deterministic transient
+     probe UUID `00000000-0000-4000-8000-000000000001` with `source = 'supabase-keepalive'`
+     and `status = 'archived'`) — writes real WAL + index tuples and acts as a write-path canary.
+  2. `GET /rest/v1/${TABLE}?select=id,source,created_at&limit=5` (`Prefer: count=exact`)
+     — guaranteed to scan and return `>= 1` real Postgres tuple (`tup_returned >= 1`).
+  3. `DELETE /rest/v1/${TABLE}?id=eq.<PROBE_ID>&source=eq.supabase-keepalive` inside
+     `finally` — second write transaction while leaving `public.requests` completely
+     free of synthetic rows at rest.
+  4. `GET /auth/v1/settings` — best-effort GoTrue Auth service heartbeat via Kong.
+- **Endpoint**: `src/routes/api/cron/keepalive/[[slot]]/+server.ts` serves both
+  `/api/cron/keepalive` and `/api/cron/keepalive/<slot>` with `Cache-Control: no-store`.
+- **4x Daily Staggered Vercel Cron (28 cycles / 112 Supabase operations per week)**:
+  - **Vercel Cron** (`vercel.json`): 4 staggered daily cron entries (`dawn` 02:00,
+    `morning` 08:00, `afternoon` 14:00, `night` 20:00 UTC) — each runs once/day to
+    comply with Vercel Hobby limits while guaranteeing 6-hourly database writes & reads.
+  - **Optional Secondary External Scheduler**: Ready-to-use GitHub Actions workflow
+    template lives at `scripts/github-workflow-supabase-keepalive.yml` (local Git HTTPS
+    OAuth token lacks GitHub's `workflow` scope to push `.github/workflows/` directly;
+    can be dropped into `.github/workflows/supabase-keepalive.yml` in the GitHub UI, or
+    any external ping monitor can poll `https://matchatonoki.com/api/cron/keepalive/external`).
+- **Security**: If `CRON_SECRET` is set in Vercel (and optionally GitHub Actions
+  secrets), the route verifies `Authorization: Bearer ${CRON_SECRET}`.
+- Detail and implementation logs: `project-status-2026-10-07.md`, `project-status-2026-12-17.md`.
 
 ## Known Local Development Note
 

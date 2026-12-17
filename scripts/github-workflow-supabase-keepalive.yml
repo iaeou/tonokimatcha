@@ -1,0 +1,63 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    # Runs 4 times a day (00:23, 06:23, 12:23, 18:23 UTC), staggered between
+    # the 4 daily Vercel Cron jobs (02:00, 08:00, 14:00, 20:00 UTC).
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Matcha Tonoki Supabase keepalive transaction
+        env:
+          KEEPALIVE_URL: https://matchatonoki.com/api/cron/keepalive/github
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          AUTH_ARGS=()
+          if [ -n "${CRON_SECRET:-}" ]; then
+            AUTH_ARGS=(-H "Authorization: Bearer ${CRON_SECRET}")
+          fi
+
+          RESPONSE=$(curl -fsS \
+            --retry 3 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --max-time 30 \
+            -H "Accept: application/json" \
+            -H "Cache-Control: no-cache" \
+            "${AUTH_ARGS[@]}" \
+            "${KEEPALIVE_URL}")
+
+          echo "Response: ${RESPONSE}"
+
+          RESPONSE_JSON="${RESPONSE}" node -e '
+            const body = JSON.parse(process.env.RESPONSE_JSON || "{}");
+            if (!body.ok) {
+              console.error("Keepalive payload did not report ok=true:", body);
+              process.exit(1);
+            }
+            if (!body.operations?.upsert || !body.operations?.select || !body.operations?.cleanup) {
+              console.error("Keepalive missed required DB operations:", body.operations);
+              process.exit(1);
+            }
+            console.log(
+              `Verified DB heartbeat: table=${body.table} rowsRead=${body.rowsRead} durationMs=${body.durationMs}`
+            );
+          '
+
+      - name: Keep scheduled workflow enabled
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-keepalive.yml/enable" || true
