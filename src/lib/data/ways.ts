@@ -34,7 +34,8 @@ export const ways: Way[] = [
     id: 'cold',
     label: 'Cold',
     effort: '15 seconds · no tools',
-    kicker: 'Ceremonial matcha in a water bottle. This is not a compromise — cold water draws less bitterness out of the leaf than hot.',
+    kicker:
+      'Ceremonial organic matcha in a water bottle. This is not a compromise — cold water draws out winter-stored sweetness and even less bitterness than hot.',
     steps: [
       {
         numeral: '一',

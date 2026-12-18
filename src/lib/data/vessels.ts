@@ -39,6 +39,7 @@ export const vessels: Vessel[] = [
     height: 1448,
     alt: 'An open, illustrated green Matcha Tonoki tube with its lid beside it and four sachets in front',
     marks: [
+      { label: 'Tea', value: 'Ceremonial organic matcha · first-flush ichibancha (TKC-0001)' },
       { label: 'Contents', value: '25 × 2 g sachets — 50 g' },
       { label: 'Material', value: 'Seamless uncoated paper, foil-lined' },
       { label: 'Keeping', value: '12 months from the sealing date' },
@@ -58,6 +59,7 @@ export const vessels: Vessel[] = [
     height: 1448,
     alt: 'The standing Matcha Tonoki pouch, thirty grams, hermetically sealed',
     marks: [
+      { label: 'Tea', value: 'Ceremonial organic matcha · first-flush ichibancha (TKC-0001)' },
       { label: 'Contents', value: '30 g — roughly fifteen bowls' },
       { label: 'Material', value: 'Hermetic resealable pouch, opaque' },
       { label: 'Keeping', value: 'Opened: four weeks, refrigerated and closed' },
@@ -78,6 +80,7 @@ export const vessels: Vessel[] = [
     height: 1448,
     alt: 'A pale ceramic bowl filled with Matcha Tonoki 2 gram sachets, standing upright',
     marks: [
+      { label: 'Tea', value: 'Ceremonial organic matcha · first-flush ichibancha (TKC-0001)' },
       { label: 'Contents', value: '2 g — one bowl of usucha' },
       { label: 'Material', value: 'Triple-layer foil, nitrogen flushed' },
       { label: 'Keeping', value: 'Sealed: 12 months. Opened: serve at once' },

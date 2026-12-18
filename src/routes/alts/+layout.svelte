@@ -3,7 +3,8 @@
 
   let { children } = $props();
   const links = [
-    { label: 'The Leaf', href: '/#collection' },
+    { label: 'The Leaf', href: '/#leaf' },
+    { label: 'The Tea', href: '/#collection' },
     { label: 'How to Use', href: '/#ceremony' },
     { label: 'Vessels', href: '/#vessels' },
     { label: 'Lineage', href: '/lineage' },

@@ -4,15 +4,16 @@
   import { pauseSmoothScroll, resumeSmoothScroll } from '$lib/animations/smooth-scroll';
   import ThemeToggle from './ThemeToggle.svelte';
 
-  // The nav follows the page while the page lasts — leaf, use, shelf — and then
-  // leaves it: the grower, the heritage and the order desk are rooms of their
-  // own now. On a phone the same six live behind a shoji: the three that move
-  // within the landing page under The Tea, the three rooms under The House.
+  // The nav follows the page while the page lasts — leaf, tea, use, shelf — and
+  // then leaves it: the grower, the heritage and the order desk are rooms of
+  // their own. On a phone the same seven live behind a shoji: the four that
+  // move within the landing page under The Matcha, the three rooms under The House.
   const groups = [
     {
-      label: 'The Tea',
+      label: 'The Matcha',
       links: [
-        { href: '/#collection', label: 'The Leaf' },
+        { href: '/#leaf', label: 'The Leaf' },
+        { href: '/#collection', label: 'The Tea' },
         { href: '/#ceremony', label: 'How To Use' },
         { href: '/#vessels', label: 'Vessels' }
       ]
@@ -26,6 +27,14 @@
       ]
     }
   ];
+
+  function staggerOffset(groupIndex: number): number {
+    let offset = 0;
+    for (let i = 0; i < groupIndex; i += 1) {
+      offset += groups[i].links.length + 1;
+    }
+    return offset;
+  }
 
   const DESKTOP_QUERY = '(min-width: 760px)';
 
@@ -106,10 +115,10 @@
   <nav class="nav-shoji__inner" aria-label="Mobile navigation">
     {#each groups as group, groupIndex (group.label)}
       <section class="nav-shoji__group">
-        <p class="eyebrow nav-shoji__label" style="--i: {groupIndex * 4}">{group.label}</p>
+        <p class="eyebrow nav-shoji__label" style="--i: {staggerOffset(groupIndex)}">{group.label}</p>
         <ul class="nav-shoji__list">
           {#each group.links as link, linkIndex (link.href)}
-            <li class="nav-shoji__item" style="--i: {groupIndex * 4 + linkIndex + 1}">
+            <li class="nav-shoji__item" style="--i: {staggerOffset(groupIndex) + linkIndex + 1}">
               <a class="nav-shoji__link" href={link.href} onclick={close}>{link.label}</a>
             </li>
           {/each}
@@ -160,7 +169,8 @@
   </a>
   <div class="navigation__actions">
     <nav class="navigation__links" aria-label="Primary navigation">
-      <a href="/#collection">The Leaf</a>
+      <a href="/#leaf">The Leaf</a>
+      <a href="/#collection">The Tea</a>
       <a href="/#ceremony">How To Use</a>
       <a href="/#vessels">Vessels</a>
       <a href="/grower">Grower</a>

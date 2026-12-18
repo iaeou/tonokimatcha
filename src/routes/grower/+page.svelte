@@ -11,7 +11,7 @@
 
 <SeoHead
   title="The Grower: Horiguchi Seicha (Kagoshima, 31.5°N) — Matcha Tonoki"
-  description="Matcha Tonoki comes from one grower: Horiguchi Seicha, in Kagoshima at 31.5°N, where roughly 300 hectares are farmed without pesticides under an award-winning Smart IPM regime."
+  description="Matcha Tonoki’s ceremonial organic matcha comes from one grower: Horiguchi Seicha, in Kagoshima at 31.5°N, where roughly 300 hectares are farmed without pesticides under an award-winning Smart IPM regime."
   pathname="/grower"
   ogImage={GROWER_OG_IMAGE}
   ogImageAlt={growerPlates.valley.alt}
@@ -28,8 +28,9 @@
 >
   <div class="narrative-grid grower-prose">
     <p>
-      One tea means one grower. Matcha Tonoki does not blend across farms or seasons, so the whole
-      of what we sell rests on a single estate in Kagoshima, at the southern end of Kyūshū.
+      One ceremonial organic matcha means one grower. Matcha Tonoki does not blend across farms or
+      seasons, so the whole of what we sell rests on a single estate in Kagoshima, at the southern
+      end of Kyūshū.
     </p>
     <p>
       Kagoshima sits far enough south that its season opens weeks before the rest of Japan. Warmth
@@ -170,8 +171,9 @@
       milled, sealed and kept.
     </p>
     <p>
-      From there the leaf becomes ours: stone-milled at thirty grams an hour, sealed, and sent out
-      under a single degree. Nothing is added and nothing is blended in.
+      From there the tencha becomes our single-degree ceremonial organic matcha: granite
+      stone-milled at thirty grams an hour, sealed, and sent out under one certificate. Nothing is
+      added and nothing is blended in.
     </p>
   </div>
 
@@ -225,6 +227,6 @@
       <span aria-hidden="true">↗</span>
       <span class="visually-hidden">(opens in a new tab)</span>
     </a>
-    <a class="text-link" href="/#collection">Back to the leaf</a>
+    <a class="text-link" href="/#leaf">Back to the leaf</a>
   </div>
 </Section>

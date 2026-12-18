@@ -6,7 +6,7 @@
 
   const LINEAGE_TITLE = 'The Lineage — Matcha Tonoki';
   const LINEAGE_DESCRIPTION =
-    "Where the name comes from: the Tonoki-no-muraji lineage of Osaka, the Daisenryo Kofun, and the upright tree the house is named for. The name is Osaka's; the field is Kagoshima's.";
+    "Where the name comes from: the Tonoki-no-muraji lineage of Osaka, the Daisenryo Kofun, and the upright tree the house is named for. The name is Osaka's; the ceremonial organic matcha is Kagoshima's.";
   const lineageJsonLd = createSubpageStructuredData({
     pathname: '/lineage',
     title: LINEAGE_TITLE,
@@ -85,8 +85,9 @@
       the leaf has never grown here, and we have never said it did.
     </p>
     <p>
-      This is arranged like a small museum: documented provenance, room around each object. But the
-      tea is meant to be drunk, not admired — we would rather you served it than shelved it.
+      This is arranged like a small museum: documented provenance, room around each object. Yet
+      ceremonial organic matcha is meant to be poured, not admired — we would rather you served it
+      than shelved it.
     </p>
     <p>
       <a class="text-link" href="/grower">Meet the grower</a>

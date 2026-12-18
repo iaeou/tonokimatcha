@@ -63,10 +63,10 @@
       const { default: gsap } = await import('gsap');
 
       // The h1 and eyebrow are animated by `typographyReveal` (word-mask rise +
-      // ma letter-spacing breath). The subtitle and cue keep the original soft
-      // fade/translate so body copy stays readable and doesn't compete with the
-      // headline for attention.
-      gsap.from(heroContent.querySelectorAll('.hero-subtitle, .hero__cue'), {
+      // ma letter-spacing breath). The subtitle, provenance strip and cue keep
+      // the original soft fade/translate so body copy stays readable and doesn't
+      // compete with the headline for attention.
+      gsap.from(heroContent.querySelectorAll('.hero-subtitle, .hero__provenance, .hero__cue'), {
         ...createHeroRevealOptions(),
         stagger: 0.14
       });
@@ -123,7 +123,7 @@
          page is the thing the landing page is about: one tea. The photograph
          and one standing figure are the whole backdrop now. -->
     <p class="eyebrow" use:typographyReveal={{ mode: 'sumi' }}>
-      The Tea
+      Matcha Tonoki · Ceremonial Organic Matcha
     </p>
     <h1
       id="hero-title"
@@ -133,9 +133,13 @@
       One field, one harvest, one tea.
     </h1>
     <p class="hero__text hero-subtitle">
-      Organic first-flush leaf from the shaded fields of Kagoshima, stone-milled and held to a
-      single standard. Whisk it in a bowl or shake it in a bottle — it is the same two grams.
+      Single-estate ceremonial organic matcha from the shaded spring fields of Kagoshima, granite
+      stone-milled at thirty grams an hour. Whisk it in a bowl or shake it in a bottle — it is the
+      same two grams.
     </p>
-    <a class="hero__cue" href="#collection">Scroll to explore</a>
+    <p class="hero__provenance">
+      Ceremonial Organic Matcha · First Flush (Ichibancha) · Kagoshima 31.5°N · TKC-0001
+    </p>
+    <a class="hero__cue" href="#leaf">Scroll to explore</a>
   </div>
 </section>

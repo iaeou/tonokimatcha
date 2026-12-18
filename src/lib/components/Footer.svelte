@@ -1,6 +1,9 @@
 <footer class="footer">
   <div class="footer__inner">
-    <p>Matcha Tonoki - A bridge across 1,500 years.</p>
+    <div class="footer__brand">
+      <p>Matcha Tonoki - A bridge across 1,500 years.</p>
+      <p class="footer__signature">Single-Estate Ceremonial Organic Matcha · Kagoshima 31.5°N</p>
+    </div>
     <nav aria-label="Legal and certification links">
       <a href="/legacy#scarcity">Scarcity Policy</a>
       <!-- The seal anchors the morph: on the way into the hall it becomes the

@@ -5,7 +5,7 @@
 
   const LEGACY_TITLE = 'Eternal Legacy: Scarcity Policy, FSSC 22000 & Privacy — Matcha Tonoki';
   const LEGACY_DESCRIPTION =
-    'Scarcity policy, FSSC 22000 v6 food safety certification (TKC-0001), and the handling of allocation requests at Matcha Tonoki.';
+    'Scarcity policy, FSSC 22000 v6 food safety certification (TKC-0001) for single-degree ceremonial organic matcha, and the handling of allocation requests at Matcha Tonoki.';
   const legacyJsonLd = createSubpageStructuredData({
     pathname: '/legacy',
     title: LEGACY_TITLE,
@@ -21,7 +21,10 @@
     standard: 'FSSC 22000',
     marks: [
       { label: 'Scheme', value: 'FSSC 22000 v6, food safety system certification' },
-      { label: 'Scope', value: 'Milling, sealing, and cold storage of ceremonial matcha' },
+      {
+        label: 'Scope',
+        value: 'Milling, nitrogen sealing, and cold storage of single-degree ceremonial organic matcha'
+      },
       { label: 'Audit', value: 'Annual, unannounced surveillance audit' },
       { label: 'Certificate', value: 'TKC-0001 — issued against the single degree' }
     ]

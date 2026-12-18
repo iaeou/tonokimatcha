@@ -18,7 +18,7 @@ export const SITE_ORIGIN = 'https://matchatonoki.com' as const;
 export const SITE_NAME = 'Matcha Tonoki' as const;
 export const DEFAULT_OG_IMAGE = '/images/og/matchatonoki-home.jpg' as const;
 export const DEFAULT_OG_IMAGE_ALT =
-  'Stone-milled organic first-flush ceremonial matcha powder beside a tea bowl and bamboo scoop' as const;
+  'Stone-milled single-estate ceremonial organic matcha powder beside a tea bowl and bamboo scoop' as const;
 export const GROWER_OG_IMAGE = '/images/og/matchatonoki-grower.jpg' as const;
 export const OG_IMAGE_WIDTH = 1200 as const;
 export const OG_IMAGE_HEIGHT = 630 as const;
@@ -57,7 +57,7 @@ export function serializeJsonLd(data: Record<string, unknown>): string {
 }
 
 export function createVesselPageTitle(vessel: Vessel): string {
-  return `${vessel.name} (${vessel.format}) — ${SITE_NAME}`;
+  return `${vessel.name} (${vessel.format}) · Ceremonial Organic Matcha — ${SITE_NAME}`;
 }
 
 const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
@@ -81,7 +81,7 @@ export function createOrganizationEntity() {
     description:
       'Japanese ceremonial organic matcha house named for the Kofun-era Tonoki-no-muraji lineage of Osaka, offering a single degree of organic first-flush (ichibancha) matcha grown pesticide-free by Horiguchi Seicha in Kagoshima (31.5°N) and granite stone-milled at 30 g per hour under FSSC 22000.',
     knowsAbout: [
-      'Organic ceremonial matcha',
+      'Ceremonial organic matcha',
       'Ichibancha first-flush Japanese green tea',
       'Kagoshima single-estate tencha',
       'Granite stone-milled matcha',
@@ -222,7 +222,7 @@ export function createHomeStructuredData(): Record<string, unknown> {
         '@type': 'WebPage',
         '@id': `${SITE_ORIGIN}/#webpage`,
         url: `${SITE_ORIGIN}/`,
-        name: 'Matcha Tonoki — Single-Estate Organic Ceremonial Matcha from Kagoshima',
+        name: 'Matcha Tonoki — Single-Estate Ceremonial Organic Matcha from Kagoshima',
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': PRODUCT_GROUP_ID },
         primaryImageOfPage: {
@@ -237,15 +237,15 @@ export function createHomeStructuredData(): Record<string, unknown> {
         '@type': 'ProductGroup',
         '@id': PRODUCT_GROUP_ID,
         productGroupID: 'TKC-0001',
-        name: 'Matcha Tonoki — Premium Ceremonial Organic Matcha (Single Degree)',
+        name: 'Matcha Tonoki — Ceremonial Organic Matcha (Single Degree)',
         description:
-          'One tea only: organic ichibancha (late-April first flush) picked once a year from Horiguchi Seicha in Kagoshima (31.5°N), farmed pesticide-free under Smart IPM, steamed into tencha at the field-side T-Pole mill, and granite stone-milled at 30 g per hour under FSSC 22000 (Certificate TKC-0001).',
+          'One tea only: single-degree ceremonial organic matcha from ichibancha (late-April first flush) picked once a year by Horiguchi Seicha in Kagoshima (31.5°N), farmed pesticide-free under Smart IPM, steamed into tencha at the field-side T-Pole mill, and granite stone-milled at 30 g per hour under FSSC 22000 (Certificate TKC-0001).',
         url: `${SITE_ORIGIN}/#collection`,
         image: vessels.map((v) => toAbsoluteUrl(v.image)),
         brand: { '@id': ORGANIZATION_ID },
         manufacturer: { '@id': GROWER_ORG_ID },
         countryOfOrigin: 'JP',
-        category: 'Organic Ceremonial Matcha Green Tea',
+        category: 'Ceremonial Organic Matcha',
         variesBy: ['https://schema.org/size'],
         additionalProperty: [
           {
@@ -292,7 +292,7 @@ export function createHomeStructuredData(): Record<string, unknown> {
             supply: [
               {
                 '@type': 'HowToSupply',
-                name: '2 g Matcha Tonoki organic ceremonial matcha'
+                name: '2 g Matcha Tonoki ceremonial organic matcha'
               }
             ],
             step: way.steps.map((step, stepIndex) => ({

@@ -12,24 +12,38 @@
   import { createHomeStructuredData, createVesselPageTitle } from '$lib/data/seo';
   import { vessels, type Vessel } from '$lib/data/vessels';
 
-  const HOME_TITLE = 'Matcha Tonoki — Single-Estate Organic Ceremonial Matcha from Kagoshima';
+  const HOME_TITLE = 'Matcha Tonoki — Single-Estate Ceremonial Organic Matcha from Kagoshima';
   const HOME_DESCRIPTION =
-    'One tea only: organic first-flush (ichibancha) ceremonial matcha grown pesticide-free by Horiguchi Seicha in Kagoshima (31.5°N) and granite stone-milled at 30 g per hour under FSSC 22000.';
+    'One tea only: single-degree ceremonial organic matcha — first-flush (ichibancha) leaf grown pesticide-free by Horiguchi Seicha in Kagoshima (31.5°N) and granite stone-milled at 30 g per hour under FSSC 22000.';
   const homeJsonLd = createHomeStructuredData();
 
-  const leaf = {
-    name: 'Premium Ceremonial Organic Matcha',
+  const leafOrigin =
+    'Ceremonial organic matcha is decided in the field before a stone ever touches it. Ours comes from one grower — Horiguchi Seicha, in Kagoshima at 31.5°N — where spring opens weeks early and three hundred hectares are farmed without chemical pesticides.';
+
+  const tea = {
+    name: 'Ceremonial Organic Matcha',
     degree: 'Single Degree',
     description:
-      'One tea only, and it is the top of the tree: organic ichibancha, the first flush, picked once a year and never cut with a later harvest. There is no second tier beneath it because we do not sell one.',
-    origin:
-      'It comes from one grower — Horiguchi Seicha, in Kagoshima at the southern end of Japan, where the season opens weeks before the rest of the country and the fields are worked without pesticides.',
+      'One tea only, and it is the top of the tree: ceremonial organic matcha from ichibancha, the first flush, picked once a year and never cut with a later harvest. There is no second tier beneath it because we do not sell one.',
+    milling:
+      'Steamed into pure tencha beside the rows, the leaf is granite stone-milled at thirty grams an hour — slow enough that friction never warms the powder — and sealed at once under a single certificate.',
+    pillars: [
+      {
+        label: 'Why Ceremonial',
+        body: 'Late-April kabuse-shaded ichibancha, stripped of stems and veins into pure tencha and stone-milled at 30 g/hr — sweet enough for water alone.'
+      },
+      {
+        label: 'Why Organic',
+        body: 'Cultivated without synthetic pesticides under mechanical Smart IPM (“Tea Rangers”: water, wind, and rice bran) across Horiguchi’s Kagoshima estate.'
+      }
+    ],
     marks: [
-      { label: 'Grower', value: 'Horiguchi Seicha' },
+      { label: 'Classification', value: 'Ceremonial Organic Matcha — Single Degree' },
+      { label: 'Grower', value: 'Horiguchi Seicha · Kagoshima (31.5°N)' },
       { label: 'Harvest', value: 'Ichibancha — first flush, once a year' },
-      { label: 'Cultivation', value: 'Organic, shade-grown, IPM' },
+      { label: 'Cultivation', value: 'Organic, kabuse shade-grown, Smart IPM' },
       { label: 'Milling', value: 'Granite stone, 30 g per hour' },
-      { label: 'Certificate', value: 'TKC-0001' }
+      { label: 'Certificate', value: 'TKC-0001 · FSSC 22000' }
     ]
   };
 
@@ -44,7 +58,7 @@
     {
       name: 'Ichibancha',
       when: 'First flush · late April',
-      note: 'The winter’s store, cut once. Highest in theanine, lowest in bitterness. This is the only harvest we buy.',
+      note: 'The winter’s store, cut once. Highest in theanine, lowest in bitterness — the only harvest with enough stored sweetness for pure ceremonial organic matcha, and the only harvest we buy.',
       ours: true
     },
     {
@@ -162,31 +176,19 @@
 
 <!--
   All that is left here, and all a first-time visitor needs, in the order they
-  need it: what the tea is, how you make it, and how it is sold. The heritage
-  moved to /lineage — it is why the house exists, not why anyone would buy the
-  tea, and it was interrupting the only three halls that answer that.
+  need it: where the leaf grows and why only the first flush is cut, what the
+  finished single-degree tea is, how you make it, and how it is sold. The
+  heritage moved to /lineage — it is why the house exists, not why anyone would
+  buy the tea.
 -->
 <Section
-  id="collection"
+  id="leaf"
   className="leaf-section"
   eyebrow="The Leaf"
-  title="A Single Degree"
-  figure="oriental"
+  title="One Field, First Flush"
+  figure="samurai"
 >
-  <article class="leaf-panel">
-    <p class="leaf-panel__type">{leaf.degree}</p>
-    <h3>{leaf.name}</h3>
-    <p class="leaf-panel__lede">{leaf.description}</p>
-    <p class="leaf-panel__origin">{leaf.origin}</p>
-    <dl class="certificate">
-      {#each leaf.marks as mark (mark.label)}
-        <div>
-          <dt>{mark.label}</dt>
-          <dd>{mark.value}</dd>
-        </div>
-      {/each}
-    </dl>
-  </article>
+  <p class="leaf-lede">{leafOrigin}</p>
 
   <article class="grower-window" aria-labelledby="grower-window-title">
     <figure class="grower-window__media">
@@ -247,14 +249,46 @@
   </div>
 </Section>
 
+<Section
+  id="collection"
+  className="tea-section"
+  eyebrow="The Tea"
+  title="A Single Degree"
+  figure="oriental"
+>
+  <article class="leaf-panel">
+    <p class="leaf-panel__type">{tea.degree}</p>
+    <h3>{tea.name}</h3>
+    <p class="leaf-panel__lede">{tea.description}</p>
+    <p class="leaf-panel__origin">{tea.milling}</p>
+    <div class="degree-pillars">
+      {#each tea.pillars as pillar (pillar.label)}
+        <div class="degree-pillar">
+          <h4 class="degree-pillar__label">{pillar.label}</h4>
+          <p class="degree-pillar__body">{pillar.body}</p>
+        </div>
+      {/each}
+    </div>
+    <dl class="certificate">
+      {#each tea.marks as mark (mark.label)}
+        <div>
+          <dt>{mark.label}</dt>
+          <dd>{mark.value}</dd>
+        </div>
+      {/each}
+    </dl>
+  </article>
+</Section>
+
 <!-- className widens only this hall's body: three columns inside the 42rem
      reading measure are 200px each, which is a column of one word. -->
 <!-- Not `wa`: that is the figure holding the backdrop across this stretch, and
      the same drawing twice on one screen reads as a mistake. -->
 <Section id="ceremony" className="ways-section" eyebrow="How To Use" title="Three Ways" figure="samurai">
   <p class="vessels-lede">
-    Good matcha has a reputation for being fussy. It is not: two grams, water, and fifteen seconds
-    of shaking will do it. The long way is here too, for when the long way is the point.
+    True ceremonial organic matcha does not need milk, sugar, or fuss to hide bitterness. Two grams,
+    cold water, and fifteen seconds in a bottle will do it — and the long way is here too, for when
+    the half hour is the point.
   </p>
   <Ceremony />
 </Section>
@@ -264,7 +298,7 @@
      under anyone's reading. -->
 <Section id="vessels" eyebrow="The Vessels" title="Three Presentations" figure="oriental" filmed>
   <p class="vessels-lede">
-    The tea does not change. Only the vessel that carries it to the bowl.
+    The ceremonial organic matcha inside never changes. Only the vessel that carries it to the bowl.
   </p>
   <div class="collection-grid">
     {#each vessels as vessel (vessel.slug)}
@@ -336,7 +370,8 @@
 -->
 <aside class="closing-cue" id="request" aria-label="Order Tonoki">
   <p>
-    Tearooms, restaurants and shops order Tonoki in their own quantities and their own packaging.
+    Tearooms, restaurants, shops and private hosts order Matcha Tonoki’s ceremonial organic matcha
+    in their own quantities and their own packaging.
   </p>
   <a class="text-link" href="/request">Start a request</a>
 </aside>

@@ -1,7 +1,7 @@
 /**
  * Visual and documentary record for Horiguchi Seicha in Kagoshima.
  *
- * Shared between the landing page's `#collection` provenance window and the
+ * Shared between the landing page's `#leaf` provenance window and the
  * `/grower` hall so the lead photograph, authority marks, and scope boundaries
  * never drift apart.
  *

@@ -140,11 +140,15 @@ textarea {
 
 .navigation__links {
   display: none;
-  gap: var(--space-3);
+  gap: clamp(0.85rem, 1.8vw, var(--space-3));
   color: var(--color-nav-muted);
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.navigation__links a {
+  white-space: nowrap;
 }
 
 /* The door handle. Same round stone as the theme circle so the two read as a
@@ -749,6 +753,18 @@ textarea {
   font-size: var(--step-0);
 }
 
+.hero__provenance {
+  width: fit-content;
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 42%, transparent);
+  color: color-mix(in srgb, var(--color-ink) 68%, transparent);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
 .hero__cue {
   display: inline-flex;
   margin-top: var(--space-4);
@@ -798,6 +814,12 @@ textarea {
 }
 
 .leaf-panel__lede {
+  color: var(--color-muted);
+}
+
+.leaf-lede {
+  max-width: 42rem;
+  margin: var(--space-3) 0 0;
   color: var(--color-muted);
 }
 
@@ -1251,6 +1273,31 @@ textarea {
   color: var(--color-muted);
 }
 
+.degree-pillars {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.degree-pillar__label {
+  margin: 0 0 0.35rem;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.degree-pillar__body {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
 .certificate {
   display: grid;
   gap: var(--space-2);
@@ -1552,10 +1599,23 @@ textarea {
   padding-top: var(--space-4);
 }
 
+.footer__brand {
+  display: grid;
+  gap: 0.45rem;
+}
+
 .footer p {
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 5vw, 2.4rem);
+}
+
+.footer p.footer__signature {
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 .footer nav {
@@ -1586,9 +1646,10 @@ textarea {
     padding-inline: var(--space-5);
   }
 
-  /* Five marks stack into a tall column on a phone; on a desk they read as a
-     ledger. Scoped to the leaf — the vessel panel is too narrow for two. */
-  .leaf-panel .certificate {
+  /* Six marks stack into a tall column on a phone; on a desk they read as a
+     balanced two-column ledger. Scoped to the single-degree panel. */
+  .leaf-panel .certificate,
+  .degree-pillars {
     grid-template-columns: repeat(2, 1fr);
     column-gap: var(--space-4);
   }
@@ -1735,11 +1796,13 @@ textarea {
    Horiguchi Seicha — Homepage Provenance Window & `/grower` Documentary Hall
    ========================================================================== */
 
-/* Both `.leaf-section` (for the provenance window and four-column harvest
-   ladder) and `.grower-section` (for the documentary plates and diagrams) opt
-   out of the 42rem prose container while capping their own prose children, so
-   sentences stay narrow and photographs get room to breathe. */
+/* `.leaf-section` (for the provenance window and four-column harvest ladder),
+   `.tea-section` (for the 44rem single-degree ledger), and `.grower-section`
+   (for the documentary plates and diagrams) opt out of the 42rem prose
+   container while capping their own prose children, so sentences stay narrow
+   and photographs get room to breathe. */
 .leaf-section .section__body,
+.tea-section .section__body,
 .grower-section .section__body {
   max-width: none;
 }
@@ -1757,14 +1820,14 @@ textarea {
   }
 }
 
-/* Homepage doorway in `#collection`: pairs the Kagoshima valley aerial with
+/* Homepage doorway in `#leaf`: pairs the Kagoshima valley aerial with
    three authority marks and morphs into `/grower` when opened. */
 .grower-window {
   position: relative;
   display: grid;
   gap: var(--space-3);
   max-width: 58rem;
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   border-top: 1px solid color-mix(in srgb, var(--color-gold) 42%, transparent);
   padding-top: var(--space-3);
 }

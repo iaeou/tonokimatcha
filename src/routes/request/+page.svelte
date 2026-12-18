@@ -12,7 +12,7 @@
 
   const REQUEST_TITLE = 'By Request — Matcha Tonoki';
   const REQUEST_DESCRIPTION =
-    'Tearooms, restaurants, shops and private hosts order Matcha Tonoki in their own quantities and their own packaging. Tell us what you need and we will answer either way.';
+    'Tearooms, restaurants, shops and private hosts order Matcha Tonoki’s single-degree ceremonial organic matcha in their own quantities and their own packaging. Tell us what you need and we will answer either way.';
   const requestJsonLd = createSubpageStructuredData({
     pathname: '/request',
     title: REQUEST_TITLE,
@@ -37,9 +37,9 @@
 <Section id="request" eyebrow="The Guardian" title="By Request" headingTag="h1">
   <div class="narrative-grid">
     <p>
-      Tearooms, restaurants, shops and private hosts buy Tonoki in the quantity they need, in the
-      packaging that suits the way they serve it. Tell us what you need and who it is for, and we
-      will tell you honestly whether we can make it.
+      Tearooms, restaurants, shops and private hosts order Matcha Tonoki’s single-degree ceremonial
+      organic matcha in the quantity they need, in the packaging that suits the way they serve it.
+      Tell us what you need and who it is for, and we will tell you honestly whether we can make it.
     </p>
     <p>
       Tell us where the tea will be poured and how much of it you go through. A guardian reads every

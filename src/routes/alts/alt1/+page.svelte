@@ -28,7 +28,7 @@
     <span>The Leaf</span>
     <h2 id="leaf-title">One field. One harvest. One tea.</h2>
     <p>Organic first-flush leaf from the shaded fields of Kagoshima, stone-milled and held to a single standard. Whisk it in a bowl or shake it in a bottle. It is the same two grams.</p>
-    <a href="/#collection">Explore the leaf</a>
+    <a href="/#leaf">Explore the leaf</a>
   </div>
   <img src="/images/home-header2.webp" width="1916" height="821" loading="lazy" decoding="async" alt="A mound of matcha powder beside a tea bowl" />
 </section>

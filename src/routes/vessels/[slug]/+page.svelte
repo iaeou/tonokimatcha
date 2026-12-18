@@ -7,12 +7,15 @@
   let { data }: { data: PageData } = $props();
 
   let pageTitle = $derived(createVesselPageTitle(data.vessel));
+  let pageDescription = $derived(
+    `Matcha Tonoki single-degree ceremonial organic matcha (${data.vessel.format}): ${data.vessel.description}`
+  );
   let jsonLd = $derived(createVesselStructuredData(data.vessel));
 </script>
 
 <SeoHead
   title={pageTitle}
-  description={data.vessel.description}
+  description={pageDescription}
   pathname={`/vessels/${data.vessel.slug}`}
   ogImage={data.vessel.ogImage}
   ogImageAlt={data.vessel.alt}
