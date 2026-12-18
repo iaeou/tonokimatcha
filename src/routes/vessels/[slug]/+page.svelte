@@ -1,14 +1,24 @@
 <script lang="ts">
+  import SeoHead from '$lib/components/SeoHead.svelte';
   import VesselDetail from '$lib/components/VesselDetail.svelte';
+  import { createVesselPageTitle, createVesselStructuredData } from '$lib/data/seo';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
+
+  let pageTitle = $derived(createVesselPageTitle(data.vessel));
+  let jsonLd = $derived(createVesselStructuredData(data.vessel));
 </script>
 
-<svelte:head>
-  <title>{data.vessel.name} — Matcha Tonoki</title>
-  <meta name="description" content={data.vessel.description} />
-</svelte:head>
+<SeoHead
+  title={pageTitle}
+  description={data.vessel.description}
+  pathname={`/vessels/${data.vessel.slug}`}
+  ogImage={data.vessel.ogImage}
+  ogImageAlt={data.vessel.alt}
+  ogType="product"
+  {jsonLd}
+/>
 
 <section class="section vessel-hall">
   <VesselDetail vessel={data.vessel} />

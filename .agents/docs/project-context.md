@@ -173,6 +173,28 @@ fell below Supabase's weekly *"sufficient user database activity"* threshold.
   real `public.requests` rows intact.
 - Detail and implementation logs: `project-status-2026-10-07.md`, `project-status-2026-12-17.md`.
 
+## SEO, Structured Data & AI Crawler Layer (2026-12-18)
+
+Traditional search optimization and Generative Engine Optimization (GEO / novel AI crawlers & headless browser scrapers) are centralized so machine-readable metadata never drifts from the house copy:
+
+- **Shared Head & Open Graph (`src/lib/components/SeoHead.svelte` + `src/lib/data/seo.ts`)**:
+  - Emits unique `<title>`, `<meta name="description">`, `robots` snippet allowances (`max-snippet:-1, max-image-preview:large, max-video-preview:-1`), self-referencing `<link rel="canonical">`, `<link rel="alternate" type="text/plain" href="https://matchatonoki.com/llms.txt">`, Open Graph (`1200×630` `.jpg` plates in `static/images/og/`), Twitter/X `summary_large_image` cards, and safely serialized `application/ld+json`.
+  - Schema.org `@graph` entities cover `Organization` (`Matcha Tonoki`, FSSC 22000 `TKC-0001`), `Organization` (`Horiguchi Seicha`, `31.5°N` Kagoshima `GeoCoordinates`, MAFF Prize, T-Pole FSSC 22000 & ASIAGAP), `WebSite`, `ProductGroup` + `Product` variants for all three vessels (omitting synthetic storefront prices to respect the by-request allocation model), `ItemList` of `HowTo` preparation ways, `VideoObject` for `horiguchi-method.mp4`, and `BreadcrumbList`.
+- **Static Edge Prerendering**:
+  - `/`, `/grower`, `/lineage`, `/legacy`, and `/vessels/[slug]` (`entries()` from `vessels.ts`) export `prerender = true` so human visitors, Googlebot, and tight-timeout AI retrieval bots receive `<25 ms` CDN HTML instead of cold-starting a serverless function. Only `/request` (form action) and `/api/cron/keepalive/[[slot]]` stay dynamic.
+- **Semantic Heading & ARIA Hardening**:
+  - `Section.svelte` accepts `headingTag?: 'h1' | 'h2'` (default `'h2'`), giving `/grower`, `/lineage`, `/legacy`, and `/request` a single semantic `<h1>` styled identically via `.section__inner > h1, .section__inner > h2`. `VesselDetail.svelte` renders `<h2>` when opened as a shallow-routed modal over `/` and `<h1>` on standalone `/vessels/[slug]`.
+  - `Navigation.svelte` includes `<span class="visually-hidden">Matcha Tonoki</span>` inside `.navigation__brand` so DOM-to-Markdown scrapers extract the brand anchor rather than an empty link.
+  - `typography-reveal.ts` preserves an intact `aria-label` on split headings, marks `.sumi-word` / `.reveal-word` with `aria-hidden="true"` to prevent character-by-character ARIA fragmentation, and skips `opacity: 0` pre-hiding (alongside `focus-scrub.ts`) when `isAutomatedCrawler()` detects WebDriver or headless/search/AI bot User-Agents.
+- **Prerendered Crawler & LLM Endpoints (`src/lib/data/crawlers.ts`)**:
+  - `/robots.txt`: welcomes search and AI retrieval/training bots (`OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `Claude-SearchBot`, `Claude-User`, `ClaudeBot`, `PerplexityBot`, `Perplexity-User`, `Google-Extended`, `Applebot`, `Applebot-Extended`), blocks `/api/` and noisy scrapers (`Bytespider`, `CCBot`), and leaves `/alts/` crawlable so its `noindex` meta tag is honored.
+  - `/sitemap.xml`: lists all 8 canonical public URLs with Google Image sitemap (`xmlns:image`) entries, excluding `/alts/*`, `/club`, and `/api/*`.
+  - `/llms.txt` and `/llms-full.txt`: dynamically compiled from `vessels.ts`, `grower.ts`, and `ways.ts` with explicit guardrails separating Osaka's 1,500-year *Tonoki-no-muraji* name lineage from Kagoshima's `31.5°N` Horiguchi Seicha tea fields, and distinguishing both FSSC 22000 scopes.
+- **Error Hall & Edge Headers**:
+  - `src/routes/+error.svelte` renders a `noindex` museum-voiced error room.
+  - `vercel.json` sets security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Strict-Transport-Security`), `X-Robots-Tag: noindex, nofollow, noarchive` on `/api/(.*)`, and an HTTP `Link` header on `/` advertising `/llms.txt` and `/sitemap.xml`.
+- Detail log: `project-status-2026-12-18b.md`.
+
 ## Known Local Development Note
 
 Only ever run **one** dev server on port 5173. Two at once serve the HTML from one instance and the client modules from the other; the bundle then fails to load and every effect dies together — cursor, GSAP, Lenis, transitions — with nothing wrong in the source. If the site suddenly looks inert, check `lsof -ti:5173` before suspecting the code, and start with `--strictPort` so a collision is loud rather than silent.

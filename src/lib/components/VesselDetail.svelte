@@ -20,21 +20,37 @@
       aria-label="Close the vessel"
       onclick={onclose}
     >
-      <img src={vessel.image} alt={vessel.alt} />
+      <img
+        src={vessel.image}
+        width={vessel.width}
+        height={vessel.height}
+        alt={vessel.alt}
+        decoding="async"
+      />
     </button>
   {:else}
     <figure class="vessel-detail__media">
-      <img src={vessel.image} alt={vessel.alt} />
+      <img
+        src={vessel.image}
+        width={vessel.width}
+        height={vessel.height}
+        alt={vessel.alt}
+        decoding="async"
+      />
     </figure>
   {/if}
 
   <div class="vessel-detail__body">
     <p class="vessel-detail__type"><span aria-hidden="true">{vessel.key}</span> {vessel.format}</p>
-    <h1 class="vessel-detail__title">{vessel.name}</h1>
+    {#if onclose}
+      <h2 class="vessel-detail__title">{vessel.name}</h2>
+    {:else}
+      <h1 class="vessel-detail__title">{vessel.name}</h1>
+    {/if}
     <p class="vessel-detail__lede">{vessel.description}</p>
 
     <dl class="certificate">
-      {#each vessel.marks as mark}
+      {#each vessel.marks as mark (mark.label)}
         <div>
           <dt>{mark.label}</dt>
           <dd>{mark.value}</dd>

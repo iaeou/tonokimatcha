@@ -91,7 +91,7 @@
   });
 </script>
 
-<svelte:window on:keydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} />
 
 <!-- The shoji sits below the header in the stack, so the brand, the theme
      circle and the door handle stay lit while the screen slides across. -->
@@ -121,6 +121,7 @@
 
 <header class="navigation">
   <a class="navigation__brand" href="/" aria-label="Matcha Tonoki home">
+    <span class="visually-hidden">Matcha Tonoki</span>
     <!-- Both variants of each mark ship so the theme swap is a CSS display
          switch on an already-decoded image. Fetching the dark file on first
          toggle would blink the brand out mid-reveal. -->

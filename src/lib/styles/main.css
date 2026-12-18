@@ -736,7 +736,8 @@ textarea {
 }
 
 .hero h1,
-.section h2 {
+.section__inner > h1,
+.section__inner > h2 {
   max-width: 11ch;
   margin: var(--space-2) 0 var(--space-ma);
 }
@@ -1083,6 +1084,7 @@ textarea {
   border-top-color: var(--color-gold);
 }
 
+.harvest h4,
 .harvest h5 {
   display: flex;
   flex-wrap: wrap;

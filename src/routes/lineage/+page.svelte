@@ -1,15 +1,27 @@
 <script lang="ts">
   import Section from '$lib/components/Section.svelte';
+  import SeoHead from '$lib/components/SeoHead.svelte';
   import { backdropParallax } from '$lib/animations/backdrop-parallax';
+  import { createSubpageStructuredData } from '$lib/data/seo';
+
+  const LINEAGE_TITLE = 'The Lineage — Matcha Tonoki';
+  const LINEAGE_DESCRIPTION =
+    "Where the name comes from: the Tonoki-no-muraji lineage of Osaka, the Daisenryo Kofun, and the upright tree the house is named for. The name is Osaka's; the field is Kagoshima's.";
+  const lineageJsonLd = createSubpageStructuredData({
+    pathname: '/lineage',
+    title: LINEAGE_TITLE,
+    description: LINEAGE_DESCRIPTION,
+    breadcrumbLabel: 'The Lineage',
+    pageType: 'AboutPage'
+  });
 </script>
 
-<svelte:head>
-  <title>The Lineage — Matcha Tonoki</title>
-  <meta
-    name="description"
-    content="Where the name comes from: the Tonoki-no-muraji lineage of Osaka, the Daisenryo Kofun, and the upright tree the house is named for. The name is Osaka's; the field is Kagoshima's."
-  />
-</svelte:head>
+<SeoHead
+  title={LINEAGE_TITLE}
+  description={LINEAGE_DESCRIPTION}
+  pathname="/lineage"
+  jsonLd={lineageJsonLd}
+/>
 
 <!-- The threshold used to be the landing page's opening breath and the lineage
      a hall halfway down it. Neither sold the tea, and split across a scroll
@@ -20,6 +32,7 @@
   className="heritage-section"
   eyebrow="The Threshold"
   title="Before history was written, we were here."
+  headingTag="h1"
   figure="wa"
 >
   <div class="narrative-grid">

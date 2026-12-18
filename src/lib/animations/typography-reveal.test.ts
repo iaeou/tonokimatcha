@@ -8,6 +8,7 @@ import {
   createRiseHiddenState,
   createRiseRevealOptions,
   createSumiRevealOptions,
+  isAutomatedCrawler,
   splitElementIntoLetterSpans,
   observeReveal,
   tokenizeWords
@@ -175,17 +176,55 @@ describe('createSumiRevealOptions', () => {
   });
 });
 
+describe('isAutomatedCrawler', () => {
+  test('detects WebDriver sessions and headless/AI crawler user-agents without flagging normal browsers', () => {
+    expect(isAutomatedCrawler(undefined)).toBe(false);
+    expect(
+      isAutomatedCrawler({
+        webdriver: false,
+        userAgent:
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15'
+      })
+    ).toBe(false);
+    expect(
+      isAutomatedCrawler({
+        webdriver: false,
+        userAgent:
+          'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'
+      })
+    ).toBe(false);
+    expect(isAutomatedCrawler({ webdriver: true, userAgent: 'Mozilla/5.0' })).toBe(true);
+    expect(isAutomatedCrawler({ userAgent: 'Mozilla/5.0 (compatible; OAI-SearchBot/1.0)' })).toBe(
+      true
+    );
+    expect(isAutomatedCrawler({ userAgent: 'Mozilla/5.0 (compatible; ChatGPT-User/1.0)' })).toBe(
+      true
+    );
+    expect(isAutomatedCrawler({ userAgent: 'Mozilla/5.0 (compatible; PerplexityBot/1.0)' })).toBe(
+      true
+    );
+    expect(isAutomatedCrawler({ userAgent: 'Mozilla/5.0 (compatible; Claude-SearchBot/1.0)' })).toBe(
+      true
+    );
+    expect(isAutomatedCrawler({ userAgent: 'HeadlessChrome/131.0.0.0' })).toBe(true);
+    expect(isAutomatedCrawler({ userAgent: 'FirecrawlAgent/1.0' })).toBe(true);
+  });
+});
+
 describe('splitElementIntoLetterSpans', () => {
   test.skipIf(typeof document === 'undefined')(
-    'wraps each letter, keeps words unbreakable, and preserves spaces',
+    'wraps each letter, keeps words unbreakable, preserves aria-label, and hides letter spans from ARIA fragmentation',
     () => {
-    const element = document.createElement('h2');
-    element.textContent = 'The Tree';
+      const element = document.createElement('h2');
+      element.textContent = 'The Tree';
 
-    const letters = splitElementIntoLetterSpans(element);
+      const letters = splitElementIntoLetterSpans(element);
 
       expect(letters).toHaveLength(7);
-      expect(element.querySelectorAll('.sumi-word')).toHaveLength(2);
+      expect(element.getAttribute('aria-label')).toBe('The Tree');
+      const words = element.querySelectorAll('.sumi-word');
+      expect(words).toHaveLength(2);
+      expect(words[0]?.getAttribute('aria-hidden')).toBe('true');
       expect(element.textContent).toBe('The Tree');
     }
   );

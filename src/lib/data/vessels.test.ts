@@ -18,9 +18,12 @@ describe('vessels', () => {
     expect(new Set(vessels.map((vessel) => vessel.slug)).size).toBe(vessels.length);
   });
 
-  test('carries an image and alt text for every vessel', () => {
+  test('carries an image, Open Graph plate, dimensions, and alt text for every vessel', () => {
     for (const vessel of vessels) {
       expect(vessel.image.startsWith('/images/packaging/')).toBe(true);
+      expect(vessel.ogImage).toBe(`/images/og/vessel-${vessel.slug}.jpg`);
+      expect(vessel.width).toBeGreaterThan(0);
+      expect(vessel.height).toBeGreaterThan(0);
       expect(vessel.alt.length).toBeGreaterThan(0);
     }
   });

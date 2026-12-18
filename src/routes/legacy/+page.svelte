@@ -1,5 +1,18 @@
 <script lang="ts">
   import Section from '$lib/components/Section.svelte';
+  import SeoHead from '$lib/components/SeoHead.svelte';
+  import { createSubpageStructuredData } from '$lib/data/seo';
+
+  const LEGACY_TITLE = 'Eternal Legacy: Scarcity Policy, FSSC 22000 & Privacy — Matcha Tonoki';
+  const LEGACY_DESCRIPTION =
+    'Scarcity policy, FSSC 22000 v6 food safety certification (TKC-0001), and the handling of allocation requests at Matcha Tonoki.';
+  const legacyJsonLd = createSubpageStructuredData({
+    pathname: '/legacy',
+    title: LEGACY_TITLE,
+    description: LEGACY_DESCRIPTION,
+    breadcrumbLabel: 'Eternal Legacy',
+    pageType: 'WebPage'
+  });
 
   // Placeholder copy in the house register. The scarcity figures and the
   // privacy wording are Jaume's to confirm — nothing here should be treated as
@@ -15,19 +28,19 @@
   };
 </script>
 
-<svelte:head>
-  <title>Eternal Legacy — Matcha Tonoki</title>
-  <meta
-    name="description"
-    content="Scarcity policy, food safety certification, and the handling of admission requests at Matcha Tonoki."
-  />
-</svelte:head>
+<SeoHead
+  title={LEGACY_TITLE}
+  description={LEGACY_DESCRIPTION}
+  pathname="/legacy"
+  jsonLd={legacyJsonLd}
+/>
 
 <Section
   id="scarcity"
   className="heritage-section"
   eyebrow="Eternal Legacy"
   title="Scarcity Policy"
+  headingTag="h1"
   figure="samurai"
 >
   <div class="narrative-grid">
@@ -60,7 +73,7 @@
   <article class="legacy-seal">
     <p class="legacy-seal__standard">{certification.standard}</p>
     <dl class="certificate">
-      {#each certification.marks as mark}
+      {#each certification.marks as mark (mark.label)}
         <div>
           <dt>{mark.label}</dt>
           <dd>{mark.value}</dd>

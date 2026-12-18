@@ -48,6 +48,10 @@ The still life is a digital mockup based on the original tube photograph (`stati
 
 [The Grower](https://matchatonoki.com/grower) documents Horiguchi Seicha in Kagoshima (`31.5°N`) with curated aerial plates (`static/images/grower/`), a trimmed 7.6-second silent Smart IPM field film (`static/videos/grower/horiguchi-method.mp4`), a gold-and-ink 31.5°N southern-spring latitude diagram (`src/lib/components/GrowerLatitudeDiagram.svelte`), and a four-stage tencha-to-stone chain. Shared provenance metadata lives in `src/lib/data/grower.ts` so the homepage `#collection` provenance window morphs cleanly into `/grower` via View Transitions.
 
+## SEO & AI Crawler Layer
+
+All pure-content halls (`/`, `/grower`, `/lineage`, `/legacy`, and `/vessels/[slug]`) are statically prerendered for instant Edge CDN delivery, sharing `src/lib/components/SeoHead.svelte`, `1200×630` Open Graph plates (`static/images/og/`), and Schema.org `@graph` JSON-LD builders (`src/lib/data/seo.ts`). Search and AI crawler endpoints (`/robots.txt`, `/sitemap.xml`, `/llms.txt`, and `/llms-full.txt`) are generated at build time from `src/lib/data/crawlers.ts` so machine-readable provenance never drifts from the UI.
+
 ## Project Notes
 
 Project context, implementation status, and agent handoff notes live in:
@@ -56,4 +60,4 @@ Project context, implementation status, and agent handoff notes live in:
 .agents/docs/
 ```
 
-Current open work includes real Kofun media, production Haniwa/Sueki assets, `/club` form backend, private access model, certificate/provenance visuals, accessibility QA, SEO metadata, favicon/app icons, and deployment configuration.
+Current open work includes real Kofun media, production Haniwa/Sueki assets, private access model, certificate/provenance visuals, legal sign-off on `/legacy#privacy`, and accessibility QA.

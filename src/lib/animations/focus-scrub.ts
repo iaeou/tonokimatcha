@@ -1,5 +1,5 @@
 import type { Action } from 'svelte/action';
-import { prefersReducedMotion } from './typography-reveal';
+import { isAutomatedCrawler, prefersReducedMotion } from './typography-reveal';
 
 /**
  * Focus scrub — reading as a band of light.
@@ -39,7 +39,7 @@ export const FOCUS_SCRUB_SELECTOR = 'p, li, dt, dd' as const;
  * body). Every paragraph-like descendant receives a scrubbed opacity tween.
  */
 export const focusScrub: Action<HTMLElement> = (node) => {
-  if (prefersReducedMotion()) return {};
+  if (prefersReducedMotion() || isAutomatedCrawler()) return {};
 
   const targets = Array.from(node.querySelectorAll<HTMLElement>(FOCUS_SCRUB_SELECTOR));
   if (targets.length === 0) return {};

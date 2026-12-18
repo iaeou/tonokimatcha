@@ -5,10 +5,17 @@
   import Ceremony from '$lib/components/Ceremony.svelte';
   import Hero from '$lib/components/Hero.svelte';
   import Section from '$lib/components/Section.svelte';
+  import SeoHead from '$lib/components/SeoHead.svelte';
   import VesselDetail from '$lib/components/VesselDetail.svelte';
   import { startTypedViewTransition } from '$lib/animations/view-transitions';
   import { growerWindow } from '$lib/data/grower';
+  import { createHomeStructuredData, createVesselPageTitle } from '$lib/data/seo';
   import { vessels, type Vessel } from '$lib/data/vessels';
+
+  const HOME_TITLE = 'Matcha Tonoki — Single-Estate Organic Ceremonial Matcha from Kagoshima';
+  const HOME_DESCRIPTION =
+    'One tea only: organic first-flush (ichibancha) ceremonial matcha grown pesticide-free by Horiguchi Seicha in Kagoshima (31.5°N) and granite stone-milled at 30 g per hour under FSSC 22000.';
+  const homeJsonLd = createHomeStructuredData();
 
   const leaf = {
     name: 'Premium Ceremonial Organic Matcha',
@@ -144,6 +151,13 @@
   });
 </script>
 
+<SeoHead
+  title={openVessel ? createVesselPageTitle(openVessel) : HOME_TITLE}
+  description={openVessel ? openVessel.description : HOME_DESCRIPTION}
+  pathname="/"
+  jsonLd={homeJsonLd}
+/>
+
 <Hero />
 
 <!--
@@ -190,7 +204,7 @@
 
     <div class="grower-window__body">
       <p class="grower-window__eyebrow">{growerWindow.eyebrow}</p>
-      <h4 id="grower-window-title" class="grower-window__title">{growerWindow.name}</h4>
+      <h3 id="grower-window-title" class="grower-window__title">{growerWindow.name}</h3>
       <p class="grower-window__summary">{growerWindow.summary}</p>
 
       <dl class="grower-window__pillars">
@@ -211,7 +225,7 @@
   </article>
 
   <div class="harvests">
-    <h4 class="harvests__title">Why the first flush</h4>
+    <h3 class="harvests__title">Why the first flush</h3>
     <p class="harvests__lede">
       Sunlight turns theanine — the amino acid behind matcha's sweetness and its steady calm — into
       the catechins that taste bitter. A bush spends the winter dormant, storing theanine up. The
@@ -219,13 +233,13 @@
       with less left to give.
     </p>
     <ol class="harvests__list">
-      {#each harvests as harvest}
+      {#each harvests as harvest (harvest.name)}
         <li class="harvest" class:harvest--ours={harvest.ours}>
           <p class="harvest__when">{harvest.when}</p>
-          <h5>
+          <h4>
             {harvest.name}
             {#if harvest.ours}<span class="harvest__flag">Ours</span>{/if}
-          </h5>
+          </h4>
           <p class="harvest__note">{harvest.note}</p>
         </li>
       {/each}
@@ -253,13 +267,20 @@
     The tea does not change. Only the vessel that carries it to the bowl.
   </p>
   <div class="collection-grid">
-    {#each vessels as vessel}
+    {#each vessels as vessel (vessel.slug)}
       <!-- The whole card is the target, but only the action line is focusable:
            its ::after is stretched across the card, so there is one link, one
            focus ring, and a real URL in the context menu. -->
       <article class="vessel-card" data-vessel={vessel.slug}>
         <figure class="vessel-card__media">
-          <img src={vessel.image} alt={vessel.alt} loading="lazy" decoding="async" />
+          <img
+            src={vessel.image}
+            width={vessel.width}
+            height={vessel.height}
+            alt={vessel.alt}
+            loading="lazy"
+            decoding="async"
+          />
         </figure>
         <p class="vessel-card__type"><span aria-hidden="true">{vessel.key}</span> {vessel.format}</p>
         <h3>{vessel.name}</h3>

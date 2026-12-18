@@ -10,6 +10,8 @@
     className?: string;
     eyebrow: string;
     title: string;
+    /** Semantic heading level; set `'h1'` on the opening hall of standalone subpages. */
+    headingTag?: 'h1' | 'h2';
     /** Optional drawn figure standing behind the hall's headline. */
     figure?: FigureId;
     /**
@@ -33,6 +35,7 @@
     className = '',
     eyebrow,
     title,
+    headingTag = 'h2',
     figure,
     filmed = false,
     backdrop,
@@ -91,12 +94,21 @@
     <p class="eyebrow" use:typographyReveal={{ mode: 'sumi' }}>
       {eyebrow}
     </p>
-    <h2
-      id={`${sectionId}-title`}
-      use:typographyReveal={{ mode: 'sumi', delay: 0.12, kintsugi: true }}
-    >
-      {title}
-    </h2>
+    {#if headingTag === 'h1'}
+      <h1
+        id={`${sectionId}-title`}
+        use:typographyReveal={{ mode: 'sumi', delay: 0.12, kintsugi: true }}
+      >
+        {title}
+      </h1>
+    {:else}
+      <h2
+        id={`${sectionId}-title`}
+        use:typographyReveal={{ mode: 'sumi', delay: 0.12, kintsugi: true }}
+      >
+        {title}
+      </h2>
+    {/if}
     <div class="section__body" use:focusScrub>
       {#if children}
         {@render children()}

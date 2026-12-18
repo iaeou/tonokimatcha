@@ -143,7 +143,13 @@ export function createSumiRevealOptions(
  * wrapping behave exactly like the original text. Returns the letter spans.
  */
 export function splitElementIntoLetterSpans(element: HTMLElement): HTMLSpanElement[] {
-  const tokens = (element.textContent ?? '').split(/(\s+)/);
+  const rawText = element.textContent ?? '';
+  const trimmed = rawText.trim();
+  if (trimmed.length > 0 && !element.hasAttribute('aria-label')) {
+    element.setAttribute('aria-label', trimmed.replace(/\s+/g, ' '));
+  }
+
+  const tokens = rawText.split(/(\s+)/);
   element.textContent = '';
 
   const letters: HTMLSpanElement[] = [];
@@ -158,6 +164,7 @@ export function splitElementIntoLetterSpans(element: HTMLElement): HTMLSpanEleme
 
     const word = document.createElement('span');
     word.className = 'sumi-word';
+    word.setAttribute('aria-hidden', 'true');
 
     for (const character of token) {
       const letter = document.createElement('span');
@@ -327,6 +334,11 @@ export function tokenizeWords(text: string): string[] {
  */
 export function splitElementIntoWordSpans(element: HTMLElement): HTMLSpanElement[] {
   const original = element.textContent ?? '';
+  const trimmed = original.trim();
+  if (trimmed.length > 0 && !element.hasAttribute('aria-label')) {
+    element.setAttribute('aria-label', trimmed.replace(/\s+/g, ' '));
+  }
+
   const tokens = original.split(/(\s+)/);
   element.textContent = '';
 
@@ -342,6 +354,7 @@ export function splitElementIntoWordSpans(element: HTMLElement): HTMLSpanElement
 
     const mask = document.createElement('span');
     mask.className = 'reveal-word';
+    mask.setAttribute('aria-hidden', 'true');
 
     const inner = document.createElement('span');
     inner.className = 'reveal-word__inner';
@@ -353,6 +366,24 @@ export function splitElementIntoWordSpans(element: HTMLElement): HTMLSpanElement
   }
 
   return innerSpans;
+}
+
+const AUTOMATED_CRAWLER_UA_PATTERN =
+  /(?:headlesschrome|lighthouse|google-inspectiontool|googleother|chatgpt-user|claude-user|perplexity-user|firecrawl|crawl4ai|facebookexternalhit|whatsapp|bingpreview|slurp|[a-z0-9_-]*(?:bot|crawler|spider)\b)/i;
+
+/**
+ * Detect automated headless browsers and search/AI crawlers so unscrolled page
+ * snapshots never encounter `opacity: 0` pre-hidden headings below the fold.
+ */
+export function isAutomatedCrawler(
+  env: { webdriver?: boolean; userAgent?: string } | undefined = typeof navigator !== 'undefined'
+    ? { webdriver: navigator.webdriver, userAgent: navigator.userAgent }
+    : undefined
+): boolean {
+  if (!env) return false;
+  if (env.webdriver === true) return true;
+  if (env.userAgent && AUTOMATED_CRAWLER_UA_PATTERN.test(env.userAgent)) return true;
+  return false;
 }
 
 /**
@@ -434,7 +465,7 @@ export const typographyReveal: Action<HTMLElement, TypographyRevealParams | unde
   let disposed = false;
   let cleanup: (() => void) | null = null;
 
-  const reduced = prefersReducedMotion();
+  const reduced = prefersReducedMotion() || isAutomatedCrawler();
 
   // Pre-hide synchronously so there's no flash of un-animated text between the
   // DOM split and GSAP loading (it's a dynamic import, so it can be a few ms).

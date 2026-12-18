@@ -18,6 +18,9 @@ export type Vessel = {
   /** Condition of service, shown as a hairline footnote rather than a badge. */
   note?: string;
   image: string;
+  ogImage: string;
+  width: number;
+  height: number;
   alt: string;
   marks: { label: string; value: string }[];
 };
@@ -31,6 +34,9 @@ export const vessels: Vessel[] = [
     description:
       'Twenty-five single servings held in a seamless paper tube. The travelling form: a month of ceremony, carried without ceremony.',
     image: '/images/packaging/matchatonoki-tube-25-green.webp',
+    ogImage: '/images/og/vessel-tube.jpg',
+    width: 1086,
+    height: 1448,
     alt: 'An open, illustrated green Matcha Tonoki tube with its lid beside it and four sachets in front',
     marks: [
       { label: 'Contents', value: '25 × 2 g sachets — 50 g' },
@@ -47,6 +53,9 @@ export const vessels: Vessel[] = [
     description:
       'The house format for those who measure their own bowl. Hermetically sealed, resealable, sized for daily practice.',
     image: '/images/packaging/matchatonoki-pouch-30g.webp',
+    ogImage: '/images/og/vessel-pouch.jpg',
+    width: 1086,
+    height: 1448,
     alt: 'The standing Matcha Tonoki pouch, thirty grams, hermetically sealed',
     marks: [
       { label: 'Contents', value: '30 g — roughly fifteen bowls' },
@@ -64,6 +73,9 @@ export const vessels: Vessel[] = [
       'One bowl, sealed at the mill. Individual foil sachet that protects the leaf from light and air until the moment of service.',
     note: 'Loose from one hundred sachets — ask us. Otherwise it travels inside the tube.',
     image: '/images/packaging/matchatonoki-sachet-2g.webp',
+    ogImage: '/images/og/vessel-sachet.jpg',
+    width: 1086,
+    height: 1448,
     alt: 'A pale ceramic bowl filled with Matcha Tonoki 2 gram sachets, standing upright',
     marks: [
       { label: 'Contents', value: '2 g — one bowl of usucha' },

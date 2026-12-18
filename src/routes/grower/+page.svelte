@@ -2,22 +2,28 @@
   import GrowerFieldFilm from '$lib/components/GrowerFieldFilm.svelte';
   import GrowerLatitudeDiagram from '$lib/components/GrowerLatitudeDiagram.svelte';
   import Section from '$lib/components/Section.svelte';
+  import SeoHead from '$lib/components/SeoHead.svelte';
   import { fieldMarks, growerFilm, growerPlates, tenchaStages } from '$lib/data/grower';
+  import { GROWER_OG_IMAGE, createGrowerStructuredData } from '$lib/data/seo';
+
+  const growerJsonLd = createGrowerStructuredData();
 </script>
 
-<svelte:head>
-  <title>The Grower — Matcha Tonoki</title>
-  <meta
-    name="description"
-    content="Matcha Tonoki comes from one grower: Horiguchi Seicha, in Kagoshima at 31.5°N, where roughly 300 hectares are farmed without pesticides under an award-winning Smart IPM regime."
-  />
-</svelte:head>
+<SeoHead
+  title="The Grower: Horiguchi Seicha (Kagoshima, 31.5°N) — Matcha Tonoki"
+  description="Matcha Tonoki comes from one grower: Horiguchi Seicha, in Kagoshima at 31.5°N, where roughly 300 hectares are farmed without pesticides under an award-winning Smart IPM regime."
+  pathname="/grower"
+  ogImage={GROWER_OG_IMAGE}
+  ogImageAlt={growerPlates.valley.alt}
+  jsonLd={growerJsonLd}
+/>
 
 <Section
   id="field"
   className="heritage-section grower-section"
   eyebrow="The Grower"
   title="Horiguchi Seicha"
+  headingTag="h1"
   figure="oriental"
 >
   <div class="narrative-grid grower-prose">
@@ -200,7 +206,7 @@
           </div>
           <h4 class="tencha-stage__name">
             {stage.name}
-            <span class="way__japanese">{stage.japanese}</span>
+            <span class="way__japanese" lang="ja">{stage.japanese}</span>
           </h4>
           <p class="tencha-stage__body">{stage.body}</p>
         </li>
