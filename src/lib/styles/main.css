@@ -452,6 +452,21 @@ textarea {
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* The Kagoshima valley photograph morphs from the homepage provenance window
+   into the opening plate of `/grower` and back again. Scoped to room-to-room
+   travel so the theme circle reveal is never punctured. */
+:root[data-view-transition='forward']:not(:has(.grower-plate--primary)) .grower-window__media,
+:root[data-view-transition='backward']:not(:has(.grower-plate--primary)) .grower-window__media,
+:root[data-view-transition='forward'] .grower-plate--primary .grower-plate__media,
+:root[data-view-transition='backward'] .grower-plate--primary .grower-plate__media {
+  view-transition-name: grower-field;
+}
+
+::view-transition-group(grower-field) {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* The Magatama keeps its own life: WebGL is captured as a flat image during a
    transition, so freezing it mid-fade reads as a glitch. Leaving it out of the
    snapshot lets the scene keep rendering underneath the moving halls. */
@@ -1034,6 +1049,7 @@ textarea {
    a reader who has never heard the word — so the three we do not sell are
    named plainly rather than disparaged, and only ours is marked. */
 .harvests {
+  max-width: 58rem;
   margin-top: var(--space-5);
   border-top: 1px solid var(--color-line);
   padding-top: var(--space-4);
@@ -1711,4 +1727,606 @@ textarea {
 .sumi-letter {
   display: inline-block;
   will-change: filter, opacity, transform;
+}
+
+/* ==========================================================================
+   Horiguchi Seicha — Homepage Provenance Window & `/grower` Documentary Hall
+   ========================================================================== */
+
+/* Both `.leaf-section` (for the provenance window and four-column harvest
+   ladder) and `.grower-section` (for the documentary plates and diagrams) opt
+   out of the 42rem prose container while capping their own prose children, so
+   sentences stay narrow and photographs get room to breathe. */
+.leaf-section .section__body,
+.grower-section .section__body {
+  max-width: none;
+}
+
+.grower-prose {
+  max-width: 58rem;
+}
+
+@media (min-width: 760px) {
+  /* `#method` carries two paragraphs rather than three; two balanced columns
+     avoid leaving an empty third slot beside them. */
+  .grower-prose:has(> p:nth-child(2):last-child) {
+    max-width: 44rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Homepage doorway in `#collection`: pairs the Kagoshima valley aerial with
+   three authority marks and morphs into `/grower` when opened. */
+.grower-window {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  max-width: 58rem;
+  margin-top: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 42%, transparent);
+  padding-top: var(--space-3);
+}
+
+@media (min-width: 820px) {
+  .grower-window {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+}
+
+.grower-window__media {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-void) 58%, transparent);
+}
+
+.grower-window__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.03);
+  transition:
+    transform 560ms var(--ease-ceremony),
+    filter 320ms var(--ease-ceremony);
+}
+
+:root[data-theme='dark'] .grower-window__media img {
+  filter: saturate(0.84) brightness(0.92) contrast(1.04);
+}
+
+.grower-window:hover .grower-window__media img {
+  transform: scale(1.02);
+  filter: saturate(0.95) contrast(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grower-window:hover .grower-window__media img {
+    transform: none;
+  }
+}
+
+.grower-window__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.grower-window__eyebrow {
+  margin: 0;
+  color: var(--color-gold);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.grower-window__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.grower-window__summary {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.grower-window__pillars {
+  display: grid;
+  gap: 0.65rem;
+  margin: var(--space-1) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-line);
+}
+
+.grower-window__pillars div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem var(--space-2);
+}
+
+.grower-window__pillars dt {
+  color: color-mix(in srgb, var(--color-ink) 52%, transparent);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.grower-window__pillars dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.86rem;
+}
+
+.grower-window__open {
+  align-self: start;
+  margin-top: var(--space-1);
+  border-bottom-color: color-mix(in srgb, var(--color-gold) 50%, transparent);
+  transition:
+    border-color 220ms var(--ease-ceremony),
+    color 220ms var(--ease-ceremony);
+}
+
+.grower-window__open::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.grower-window:hover .grower-window__open,
+.grower-window__open:focus-visible {
+  border-bottom-color: var(--color-gold);
+}
+
+.grower-window:hover .vessel-card__open-mark {
+  transform: translateX(0.25rem);
+}
+
+.grower-window__open:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 0.35rem;
+}
+
+/* Documentary plates on `/grower` */
+.grower-diptych {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 60rem;
+  margin-top: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .grower-diptych {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.92fr);
+  }
+
+  .grower-diptych--method {
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.86fr);
+  }
+}
+
+.grower-plate {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 42%, transparent);
+  padding-top: var(--space-2);
+}
+
+.grower-plate--wide {
+  max-width: 58rem;
+  margin-top: var(--space-4);
+}
+
+.grower-plate__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.grower-plate__label {
+  color: var(--color-gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.grower-plate__meta {
+  color: color-mix(in srgb, var(--color-ink) 48%, transparent);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.grower-plate__control {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 48%, transparent);
+  background: transparent;
+  color: var(--color-gold);
+  padding: 0.18rem 0.58rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 220ms var(--ease-ceremony),
+    background-color 220ms var(--ease-ceremony);
+}
+
+.grower-plate__control:hover,
+.grower-plate__control:focus-visible {
+  border-color: var(--color-gold);
+  background: color-mix(in srgb, var(--color-gold) 12%, transparent);
+}
+
+.grower-plate__control:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.grower-plate__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-void) 58%, transparent);
+}
+
+/* Matches the overhead orthophoto's quieter square proportion while aligning
+   cleanly beside the 16:9 field film on desktop. */
+@media (min-width: 820px) {
+  .grower-plate__media--rows {
+    aspect-ratio: 28 / 27;
+  }
+}
+
+.grower-plate__media img,
+.grower-plate__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.03);
+}
+
+:root[data-theme='dark'] .grower-plate__media img,
+:root[data-theme='dark'] .grower-plate__video {
+  filter: saturate(0.84) brightness(0.92) contrast(1.04);
+}
+
+.grower-plate__video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 540ms var(--ease-ceremony);
+}
+
+.grower-plate__video--painting {
+  opacity: 1;
+}
+
+.grower-plate__caption {
+  color: color-mix(in srgb, var(--color-ink) 64%, transparent);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+/* 31.5°N Southern Opening Latitude Diagram */
+.latitude-card {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 60rem;
+  margin-top: var(--space-5);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--color-ink) 4%, transparent) 1px, transparent 1px),
+    color-mix(in srgb, var(--color-void) 62%, transparent);
+  background-size: 16px 16px;
+}
+
+@media (min-width: 820px) {
+  .latitude-card {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    padding: var(--space-4);
+  }
+}
+
+.latitude-card__eyebrow {
+  margin: 0;
+  color: var(--color-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.latitude-card__title {
+  margin: 0.35rem 0 0.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-weight: 400;
+}
+
+.latitude-card__lede {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.latitude-card__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.latitude-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem var(--space-2);
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.latitude-card__row--ours {
+  border-top-color: var(--color-gold);
+}
+
+.latitude-card__place {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.latitude-card__region {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.latitude-card__note {
+  color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  font-size: 0.76rem;
+}
+
+.latitude-card__coords {
+  display: grid;
+  justify-items: end;
+  gap: 0.15rem;
+  text-align: right;
+}
+
+.latitude-card__lat {
+  color: color-mix(in srgb, var(--color-ink) 56%, transparent);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.latitude-card__row--ours .latitude-card__lat {
+  color: var(--color-gold);
+}
+
+.latitude-card__flush {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.latitude-card__row--ours .latitude-card__flush {
+  color: var(--color-ink);
+}
+
+.latitude-card__map {
+  margin: 0;
+}
+
+.latitude-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.latitude-svg__grid line {
+  stroke: var(--color-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.latitude-svg__grid .latitude-svg__grid--ours {
+  stroke: color-mix(in srgb, var(--color-gold) 58%, transparent);
+  stroke-dasharray: none;
+}
+
+.latitude-svg__ticks text {
+  fill: color-mix(in srgb, var(--color-ink) 44%, transparent);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.latitude-svg__ticks .latitude-svg__ticks--ours {
+  fill: var(--color-gold);
+}
+
+.latitude-svg__land path {
+  fill: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  stroke: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  stroke-width: 1;
+}
+
+.latitude-svg__land .latitude-svg__kyushu {
+  fill: color-mix(in srgb, var(--color-gold) 15%, transparent);
+  stroke: color-mix(in srgb, var(--color-gold) 72%, transparent);
+  stroke-width: 1.2;
+}
+
+.latitude-svg__arc {
+  stroke: color-mix(in srgb, var(--color-gold) 55%, transparent);
+  stroke-width: 1.1;
+}
+
+.latitude-svg__stop circle {
+  fill: var(--color-void);
+  stroke: color-mix(in srgb, var(--color-ink) 52%, transparent);
+  stroke-width: 1.2;
+}
+
+.latitude-svg__stop text {
+  fill: color-mix(in srgb, var(--color-ink) 56%, transparent);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.latitude-svg__halo {
+  fill: color-mix(in srgb, var(--color-gold) 12%, transparent);
+}
+
+.latitude-svg__ring {
+  stroke: color-mix(in srgb, var(--color-gold) 68%, transparent);
+  stroke-width: 1;
+}
+
+.latitude-svg__core {
+  fill: var(--color-gold);
+}
+
+.latitude-svg__leader {
+  stroke: var(--color-gold);
+  stroke-width: 1;
+}
+
+.latitude-svg__origin-name {
+  fill: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 15px;
+}
+
+.latitude-svg__origin-sub {
+  fill: var(--color-gold);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Field ledger & 4-stage tencha transformation chain */
+.grower-seal {
+  max-width: 48rem;
+}
+
+@media (min-width: 760px) {
+  .grower-certificate {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-4);
+  }
+}
+
+.tencha-chain {
+  max-width: 58rem;
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-4);
+}
+
+.tencha-chain__title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--step-1);
+}
+
+.tencha-chain__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .tencha-chain__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tencha-chain__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tencha-stage {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-2);
+}
+
+.tencha-stage--tonoki {
+  border-top-color: var(--color-gold);
+}
+
+.tencha-stage__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.tencha-stage__numeral {
+  color: var(--color-gold);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1;
+}
+
+.tencha-stage__scope {
+  color: color-mix(in srgb, var(--color-ink) 48%, transparent);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tencha-stage--tonoki .tencha-stage__scope {
+  color: var(--color-gold);
+}
+
+.tencha-stage__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.55rem 0 0.45rem;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-weight: 400;
+}
+
+.tencha-stage__body {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.grower-links {
+  margin-top: var(--space-5);
 }

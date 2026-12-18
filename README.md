@@ -44,6 +44,10 @@ Both alternate homepages are prerendered and carry a `noindex` directive.
 
 The still life is a digital mockup based on the original tube photograph (`static/images/packaging/matchatonoki-tube-25.webp`) and the print artwork (`tonoki-packagings/matcha 排版.pdf` beside the repository). Use the PDF for the exact label lettering.
 
+## The Grower — Horiguchi Seicha
+
+[The Grower](https://matchatonoki.com/grower) documents Horiguchi Seicha in Kagoshima (`31.5°N`) with curated aerial plates (`static/images/grower/`), a trimmed 7.6-second silent Smart IPM field film (`static/videos/grower/horiguchi-method.mp4`), a gold-and-ink 31.5°N southern-spring latitude diagram (`src/lib/components/GrowerLatitudeDiagram.svelte`), and a four-stage tencha-to-stone chain. Shared provenance metadata lives in `src/lib/data/grower.ts` so the homepage `#collection` provenance window morphs cleanly into `/grower` via View Transitions.
+
 ## Project Notes
 
 Project context, implementation status, and agent handoff notes live in:

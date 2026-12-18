@@ -7,6 +7,7 @@
   import Section from '$lib/components/Section.svelte';
   import VesselDetail from '$lib/components/VesselDetail.svelte';
   import { startTypedViewTransition } from '$lib/animations/view-transitions';
+  import { growerWindow } from '$lib/data/grower';
   import { vessels, type Vessel } from '$lib/data/vessels';
 
   const leaf = {
@@ -151,23 +152,62 @@
   moved to /lineage — it is why the house exists, not why anyone would buy the
   tea, and it was interrupting the only three halls that answer that.
 -->
-<Section id="collection" eyebrow="The Leaf" title="A Single Degree" figure="oriental">
+<Section
+  id="collection"
+  className="leaf-section"
+  eyebrow="The Leaf"
+  title="A Single Degree"
+  figure="oriental"
+>
   <article class="leaf-panel">
     <p class="leaf-panel__type">{leaf.degree}</p>
     <h3>{leaf.name}</h3>
     <p class="leaf-panel__lede">{leaf.description}</p>
-    <p class="leaf-panel__origin">
-      {leaf.origin}
-      <a class="text-link leaf-panel__link" href="/grower">Meet the grower</a>
-    </p>
+    <p class="leaf-panel__origin">{leaf.origin}</p>
     <dl class="certificate">
-      {#each leaf.marks as mark}
+      {#each leaf.marks as mark (mark.label)}
         <div>
           <dt>{mark.label}</dt>
           <dd>{mark.value}</dd>
         </div>
       {/each}
     </dl>
+  </article>
+
+  <article class="grower-window" aria-labelledby="grower-window-title">
+    <figure class="grower-window__media">
+      <img
+        src={growerWindow.plate.src}
+        srcset={growerWindow.plate.srcset}
+        sizes="(min-width: 900px) 32rem, (min-width: 760px) 46vw, 92vw"
+        width={growerWindow.plate.width}
+        height={growerWindow.plate.height}
+        alt={growerWindow.plate.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="grower-window__body">
+      <p class="grower-window__eyebrow">{growerWindow.eyebrow}</p>
+      <h4 id="grower-window-title" class="grower-window__title">{growerWindow.name}</h4>
+      <p class="grower-window__summary">{growerWindow.summary}</p>
+
+      <dl class="grower-window__pillars">
+        {#each growerWindow.pillars as pillar (pillar.label)}
+          <div>
+            <dt>{pillar.label}</dt>
+            <dd>{pillar.value}</dd>
+          </div>
+        {/each}
+      </dl>
+
+      <a class="text-link grower-window__open" href="/grower">
+        Meet the grower
+        <span class="vessel-card__open-mark" aria-hidden="true">→</span>
+        <span class="visually-hidden">: {growerWindow.name} in Kagoshima</span>
+      </a>
+    </div>
   </article>
 
   <div class="harvests">
